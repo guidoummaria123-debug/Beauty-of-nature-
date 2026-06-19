@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Of Nature Spa | Luxury Women's Sanctuary</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for Elite UI Utility Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for Instant State Transitions (Tabs, Language, Mobile Menu) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxCream: '#FDFBF7',
+                        luxTaupe: '#6E5A4E',
+                        luxGold: '#D4AF37',
+                        luxCharcoal: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        superwide: '0.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A1A1A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom smooth micro-interactions */
+        .zoom-effect:hover img {
+            transform: scale(1.04);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .glass-menu {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body x-data="{ 
+    lang: 'EN', 
+    mobileMenuOpen: false, 
+    activeTab: 'nails',
+    translations: {
+        EN: {
+            logo: 'BEAUTY OF NATURE SPA',
+            services: 'SERVICES', gallery: 'GALLERY', about: 'ABOUT', location: 'LOCATION', contact: 'CONTACT',
+            bookNow: 'BOOK APPOINTMENT', heroTitle: 'Beauty Unveiled, Nature Embraced',
+            heroSub: 'A luxurious sanctuary for hair, body, and nail care tailored just for you.',
+            card1: 'Body Rituals', card2: 'Premium Hair', card3: 'Nail Artistry',
+            tabNails: 'NAILS & PARAFFIN', tabMassage: 'MASSAGE & BATHS', tabHair: 'HAIR & STYLING', tabSkin: 'SKIN & WAXING',
+            confirmBtn: 'Confirm Appointment via WhatsApp', selectService: 'Select Premium Services',
+            dateText: 'Preferred Date', timeText: 'Preferred Time', sanctuaryTitle: 'The Sanctuary Location',
+            mapSubtitle: 'Visit our oasis of absolute serenity.', hoursTitle: 'HOURS',
+            hoursVal: 'Daily: 10:00 AM - 10:00 PM', followUs: 'FOLLOW OUR JOURNEY'
+        },
+        AR: {
+            logo: 'سبا جمال الطبيعة',
+            services: 'الخدمات', gallery: 'المعرض', about: 'من نحن', location: 'الموقع', contact: 'اتصلي بنا',
+            bookNow: 'حجز موعد', heroTitle: 'جمالٌ يتجلى، وطبيعةٌ تحتضنكِ',
+            heroSub: 'ملاذ فاخر للعناية بالشعر، الجسم، والأظافر مصمم خصيصاً لكِ.',
+            card1: 'طقوس الجسم', card2: 'شعر فاخر', card3: 'فن الأظافر',
+            tabNails: 'الأظافر والبارافين', tabMassage: 'المساج والحمام', tabHair: 'العناية بالشعر والتصفيف', tabSkin: 'البشرة وإزالة الشعر',
+            confirmBtn: 'تأكيد الموعد عبر الواتساب', selectService: 'اختر الخدمات الفاخرة',
+            dateText: 'التاريخ المفضل', timeText: 'الوقت المفضل', sanctuaryTitle: 'موقع الملاذ',
+            mapSubtitle: 'تفضلي بزيارة واحة الصفاء المطلق الخاصة بنا.', hoursTitle: 'ساعات العمل',
+            hoursVal: 'يومياً: ١٠:٠٠ صباحاً - ١٠:٠٠ مساءً', followUs: 'تابعي رحلتنا'
+        }
+    },
+    bookingService: '',
+    bookingDate: '',
+    bookingTime: '',
+    sendWhatsApp() {
+        let baseMsg = this.lang === 'EN' ? 
+            `Hello Beauty Of Nature Spa, I would like to book an appointment.\nService: ${this.bookingService}\nDate: ${this.bookingDate}\nTime: ${this.bookingTime}` :
+            `مرحباً سبا جمال الطبيعة، أود حجز موعد.\nالخدمة: ${this.bookingService}\nالتاريخ: ${this.bookingDate}\nالوقت: ${this.bookingTime}`;
+        let url = 'https://wa.me/966509906309?text=' + encodeURIComponent(baseMsg);
+        window.open(url, '_blank');
+    }
+}" :dir="lang === 'AR' ? 'rtl' : 'ltr'">
+
+    <!-- [HEADER & NAVIGATION BAR] -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-luxCream/90 backdrop-blur-md border-b border-luxTaupe/10">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            
+            <!-- Left Side: Minimalist Premium Logo -->
+            <a href="#" class="font-serif text-xl md:text-2xl font-medium tracking-superwide text-luxCharcoal transition-opacity hover:opacity-80">
+                <span x-text="translations[lang].logo"></span>
+            </a>
+
+            <!-- Center: Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-8 xl:space-x-12 font-sans text-xs tracking-widest text-luxCharcoal/80 font-medium x-cloak" :class="lang === 'AR' ? 'space-x-reverse' : ''">
+                <a href="#services" class="hover:text-luxTaupe transition-colors duration-300" x-text="translations[lang].services"></a>
+                <a href="#gallery" class="hover:text-luxTaupe transition-colors duration-300" x-text="translations[lang].gallery"></a>
+                <a href="#about" class="hover:text-luxTaupe transition-colors duration-300" x-text="translations[lang].about"></a>
+                <a href="#location" class="hover:text-luxTaupe transition-colors duration-300" x-text="translations[lang].location"></a>
+            </nav>
+
+            <!-- Right Side: Controls & Elegant CTA -->
+            <div class="flex items-center space-x-4 md:space-x-6" :class="lang === 'AR' ? 'space-x-reverse' : ''">
+                <!-- Language Toggle Button -->
+                <button @click="lang = (lang === 'EN' ? 'AR' : 'EN')" class="font-sans text-xs font-semibold tracking-widest text-luxTaupe hover:text-luxCharcoal transition-colors border border-luxTaupe/30 px-3 py-1.5 rounded-sm">
+                    <span x-text="lang === 'EN' ? 'AR' : 'EN'"></span>
+                </button>
+
+                <!-- Premium CTA -->
+                <a href="#booking" class="hidden sm:inline-block font-sans text-xs font-semibold tracking-widest bg-luxTaupe text-luxCream px-6 py-3 border border-luxTaupe hover:bg-transparent hover:text-luxTaupe transition-all duration-300">
+                    <span x-text="translations[lang].bookNow"></span>
+                </a>
+
+                <!-- Hamburger Menu Icon (Mobile/Tablet Only) -->
+                <button @click="mobileMenuOpen = true" class="lg:hidden text-luxCharcoal focus:outline-none p-2" aria-label="Open Menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- [MOBILE FULL SCREEN GLASSMORPHIC OVERLAY MENU] -->
+    <div x-show="mobileMenuOpen" x-transition.opacity class="fixed inset-0 z-50 glass-menu flex flex-col justify-between p-8 text-luxCream lg:hidden" style="display: none;">
+        <div class="flex justify-between items-center">
+            <span class="font-serif text-xl tracking-superwide text-luxCream/90" x-text="translations[lang].logo"></span>
+            <button @click="mobileMenuOpen = false" class="text-luxCream p-2 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        
+        <nav class="flex flex-col space-y-6 text-center text-xl tracking-widest font-serif my-auto">
+            <a href="#services" @click="mobileMenuOpen = false" class="hover:text-luxGold transition-colors" x-text="translations[lang].services"></a>
+            <a href="#gallery" @click="mobileMenuOpen = false" class="hover:text-luxGold transition-colors" x-text="translations[lang].gallery"></a>
+            <a href="#about" @click="mobileMenuOpen = false" class="hover:text-luxGold transition-colors" x-text="translations[lang].about"></a>
+            <a href="#location" @click="mobileMenuOpen = false" class="hover:text-luxGold transition-colors" x-text="translations[lang].location"></a>
+            <a href="#booking" @click="mobileMenuOpen = false" class="inline-block self-center mt-4 bg-luxGold text-luxCharcoal font-sans text-xs font-bold px-8 py-4 tracking-widest" x-text="translations[lang].bookNow"></a>
+        </nav>
+
+        <div class="text-center text-xs tracking-wide text-luxCream/60 border-t border-luxCream/10 pt-6">
+            <p class="mb-2" x-text="translations[lang].hoursVal"></p>
+            <p>+966 50 990 6309</p>
+        </div>
+    </div>
+
+    <!-- [1. HERO SECTION - CINEMATIC FIRST IMPRESSION] -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-luxCharcoal">
+        <!-- Parallax Background Banner Image -->
+        <div class="absolute inset-0 w-full h-full opacity-65 scale-105 transition-transform duration-1000 ease-out">
+            <img src="IMG_9120.jpeg" alt="Luxury Spa Oasis" class="w-full h-full object-cover object-center">
+        </div>
+        <!-- Shadow Soft Overlay Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-luxCharcoal/90 via-luxCharcoal/40 to-transparent"></div>
+
+        <!-- Typography Overlay -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center text-luxCream mt-12">
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-light tracking-wide mb-6 leading-tight" x-text="translations[lang].heroTitle"></h1>
+            <p class="font-sans text-sm md:text-lg max-w-2xl mx-auto text-luxCream/90 font-light tracking-wide mb-10" x-text="translations[lang].heroSub"></p>
+            <a href="#booking" class="inline-block font-sans text-xs font-semibold tracking-widest bg-transparent border border-luxGold text-luxGold hover:bg-luxGold hover:text-luxCharcoal px-10 py-4 transition-all duration-500 ease-in-out uppercase" x-text="translations[lang].bookNow"></a>
+        </div>
+
+        <!-- Floating Glassmorphism Quick-Link Cards -->
+        <div class="absolute bottom-10 left-0 w-full px-6 hidden md:block z-20">
+            <div class="max-w-5xl mx-auto grid grid-cols-3 gap-6">
+                <div class="glass-card p-6 text-center transition-all duration-300 hover:-translate-y-2">
+                    <p class="font-serif text-xs uppercase tracking-widest text-luxCharcoal/60 mb-1">01</p>
+                    <h3 class="font-serif text-md tracking-wider text-luxCharcoal font-medium" x-text="translations[lang].card1"></h3>
+                </div>
+                <div class="glass-card p-6 text-center transition-all duration-300 hover:-translate-y-2">
+                    <p class="font-serif text-xs uppercase tracking-widest text-luxCharcoal/60 mb-1">02</p>
+                    <h3 class="font-serif text-md tracking-wider text-luxCharcoal font-medium" x-text="translations[lang].card2"></h3>
+                </div>
+                <div class="glass-card p-6 text-center transition-all duration-300 hover:-translate-y-2">
+                    <p class="font-serif text-xs uppercase tracking-widest text-luxCharcoal/60 mb-1">03</p>
+                    <h3 class="font-serif text-md tracking-wider text-luxCharcoal font-medium" x-text="translations[lang].card3"></h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [2. EXCLUSIVE SERVICE MENU - INTERACTIVE TAB SYSTEM] -->
+    <section id="services" class="py-24 lg:py-32 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-xs font-semibold tracking-superwide text-luxTaupe uppercase block mb-3">CURATED INDULGENCE</span>
+            <h2 class="font-serif text-3xl md:text-5xl text-luxCharcoal font-light">The Menu of Services</h2>
+        </div>
+
+        <!-- Dynamic Tab Selectors -->
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4 border-b border-luxTaupe/10 pb-6 mb-12">
+            <button @click="activeTab = 'nails'" :class="activeTab === 'nails' ? 'border-luxTaupe text-luxCharcoal font-semibold' : 'border-transparent text-luxCharcoal/50'" class="font-sans text-xs tracking-widest uppercase py-3 px-4 border-b-2 transition-all duration-300" x-text="translations[lang].tabNails"></button>
+            <button @click="activeTab = 'massage'" :class="activeTab === 'massage' ? 'border-luxTaupe text-luxCharcoal font-semibold' : 'border-transparent text-luxCharcoal/50'" class="font-sans text-xs tracking-widest uppercase py-3 px-4 border-b-2 transition-all duration-300" x-text="translations[lang].tabMassage"></button>
+            <button @click="activeTab = 'hair'" :class="activeTab === 'hair' ? 'border-luxTaupe text-luxCharcoal font-semibold' : 'border-transparent text-luxCharcoal/50'" class="font-sans text-xs tracking-widest uppercase py-3 px-4 border-b-2 transition-all duration-300" x-text="translations[lang].tabHair"></button>
+            <button @click="activeTab = 'skin'" :class="activeTab === 'skin' ? 'border-luxTaupe text-luxCharcoal font-semibold' : 'border-transparent text-luxCharcoal/50'" class="font-sans text-xs tracking-widest uppercase py-3 px-4 border-b-2 transition-all duration-300" x-text="translations[lang].tabSkin"></button>
+        </div>
+
+        <!-- Content Grid Wrapper -->
+        <div class="min-h-[500px]">
+            
+            <!-- TAB 1: NAILS & PARAFFIN -->
+            <div x-show="activeTab === 'nails'" x-transition.opacity.duration.400ms class="grid lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-4 font-sans text-luxCharcoal">
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">VIP Manicure & Pedicure</h4><p class="text-xs text-luxTaupe font-light">Complete cuticle care, luxury shaping, and flawless polish finish.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Salts & Crystal Pedi</h4><p class="text-xs text-luxTaupe font-light">Detoxifying organic mineral salts paired with premium custom crystal scrub.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Paraffin Thermal Treatment</h4><p class="text-xs text-luxTaupe font-light">Deeply hydrating hot wax envelope to completely restore tired hands & feet.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Acrylic & Gel Extensions</h4><p class="text-xs text-luxTaupe font-light">Sculpted master structures utilizing elite, non-toxic international polymers.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Silicon Nails & Ombré Artistry</h4><p class="text-xs text-luxTaupe font-light">Bespoke luxury gradient palettes engineered for ultimate aesthetic duration.</p></div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                    <div class="col-span-7 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9130.jpeg" alt="Nails" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-5 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9125.jpeg" alt="Nails" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-4 overflow-hidden rounded-sm zoom-effect transition-all h-48"><img src="IMG_9127.jpeg" alt="Nails" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-4 overflow-hidden rounded-sm zoom-effect transition-all h-48"><img src="IMG_9124.jpeg" alt="Nails" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-4 overflow-hidden rounded-sm zoom-effect transition-all h-48"><img src="IMG_9118.jpeg" alt="Nails" class="w-full h-full object-cover transition-transform duration-700"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MASSAGE & BATHS -->
+            <div x-show="activeTab === 'massage'" x-transition.opacity.duration.400ms class="grid lg:grid-cols-12 gap-12 items-start" style="display: none;">
+                <div class="lg:col-span-5 space-y-4 font-sans text-luxCharcoal">
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Luxury Herbal VC Bath</h4><p class="text-xs text-luxTaupe font-light">Vitamin C infusion combined with organic estate-grown botanicals for skin illumination.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Saudi, Moroccan & Indian Baths</h4><p class="text-xs text-luxTaupe font-light">Heritage thermal rituals integrating deep deep-tissue kessa cleansing and rich custom clays.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Traditional Loofah Intense Scrubs</h4><p class="text-xs text-luxTaupe font-light">Vigorous complete dermal exfoliation leaving skin instantly radiant, oxygenated, and softened.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Kids Bath & Gentle Massage</h4><p class="text-xs text-luxTaupe font-light">Curated, soft botanical hydration oils designed for complete, sensitive safety.</p></div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                    <div class="col-span-12 overflow-hidden rounded-sm zoom-effect transition-all h-80"><img src="IMG_9121.jpeg" alt="Baths" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-56"><img src="IMG_9119.jpeg" alt="Baths" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-56"><img src="IMG_9126.jpeg" alt="Baths" class="w-full h-full object-cover transition-transform duration-700"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: HAIR TREATMENTS & STYLING -->
+            <div x-show="activeTab === 'hair'" x-transition.opacity.duration.400ms class="grid lg:grid-cols-12 gap-12 items-start" style="display: none;">
+                <div class="lg:col-span-5 space-y-4 font-sans text-luxCharcoal">
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Natural Henna & Sidr Organic Masks</h4><p class="text-xs text-luxTaupe font-light">Pure, cold-pressed raw premium ingredients promoting immediate follicle vitality.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Elite Protein & Detox Reconstruction</h4><p class="text-xs text-luxTaupe font-light">Advanced molecular rebuilding systems for chemically compromised tresses.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Professional Haute Couture Haircuts</h4><p class="text-xs text-luxTaupe font-light">Tailored structural profiles drafted individually by top-tier Master Stylists.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Couture Blow-Dry, Ceramic & Wavy</h4><p class="text-xs text-luxTaupe font-light">High-gloss red-carpet thermal styling maximizing natural luxury volume.</p></div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9135.jpeg" alt="Hair" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9134.jpeg" alt="Hair" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9136.jpeg" alt="Hair" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-6 overflow-hidden rounded-sm zoom-effect transition-all h-64"><img src="IMG_9137.jpeg" alt="Hair" class="w-full h-full object-cover transition-transform duration-700"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SKINCARE & HAIR REMOVAL -->
+            <div x-show="activeTab === 'skin'" x-transition.opacity.duration.400ms class="grid lg:grid-cols-12 gap-12 items-start" style="display: none;">
+                <div class="lg:col-span-5 space-y-4 font-sans text-luxCharcoal">
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Deep Precision Facial Cleansing</h4><p class="text-xs text-luxTaupe font-light">Multistage dynamic extraction and ultra-purifying vitamin resurfacing.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Traditional Halawa & Pure Waxing</h4><p class="text-xs text-luxTaupe font-light">Gentle complete full-body hair removal utilizing natural organic sucrose matrices.</p></div>
+                    <div class="border-b border-luxTaupe/10 pb-4"><h4 class="font-serif text-xl mb-1">Eyebrow Definition & Tint Bleaching</h4><p class="text-xs text-luxTaupe font-light">High-accuracy symmetrical arches utilizing premium custom-blended mineral pigments.</p></div>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                    <div class="col-span-12 overflow-hidden rounded-sm zoom-effect transition-all h-72"><img src="IMG_9126.jpeg" alt="Skincare" class="w-full h-full object-cover transition-transform duration-700"></div>
+                    <div class="col-span-12 overflow-hidden rounded-sm zoom-effect transition-all h-72"><img src="IMG_9141.jpeg" alt="Skincare" class="w-full h-full object-cover transition-transform duration-700"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- [3. INSTAGRAM & EDITORIAL GALLERY] -->
+    <section id="gallery" class="bg-[#F6F3ED] py-24 border-y border-luxTaupe/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
+                <div>
+                    <span class="text-xs font-semibold tracking-superwide text-luxTaupe uppercase block mb-3" x-text="translations[lang].followUs"></span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-luxCharcoal font-light">The Aesthetic Gallery</h2>
+                </div>
+                <a href="https://instagram.com" target="_blank" class="text-xs font-sans font-semibold tracking-widest text-luxCharcoal border-b border-luxCharcoal pb-1 mt-4 md:mt-0 hover:text-luxTaupe hover:border-luxTaupe transition-colors">@BEAUTYOFNATURE.SPA</a>
+            </div>
+
+            <!-- Beautiful Large Editorial Layout Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="md:col-span-2 overflow-hidden rounded-sm zoom-effect h-[450px]">
+                    <img src="IMG_9127.jpeg" alt="Editorial Showcase 1" class="w-full h-full object-cover transition-transform duration-1000">
+                </div>
+                <div class="overflow-hidden rounded-sm zoom-effect h-[450px]">
+                    <img src="IMG_9138.jpeg" alt="Editorial Showcase 2" class="w-full h-full object-cover transition-transform duration-1000">
+                </div>
+                <div class="overflow-hidden rounded-sm zoom-effect h-[450px]">
+                    <img src="IMG_9131.jpeg" alt="Editorial Showcase 3" class="w-full h-full object-cover transition-transform duration-1000">
+                </div>
+                <div class="md:col-span-4 overflow-hidden rounded-sm zoom-effect h-[350px]">
+                    <img src="IMG_9139.jpeg" alt="Editorial Showcase 4" class="w-full h-full object-cover transition-transform duration-1000">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [4. HYBRID SMART BOOKING & SANCTUARY LOCATION] -->
+    <section id="booking" class="py-24 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+        
+        <!-- Left Column: WhatsApp Concierge Smart Booking Mockup -->
+        <div class="bg-white p-8 lg:p-12 shadow-sm border border-luxTaupe/10 rounded-sm">
+            <span class="text-xs font-semibold tracking-widest text-luxTaupe block mb-2 uppercase">ONLINE CONCIERGE</span>
+            <h3 class="font-serif text-3xl text-luxCharcoal font-light mb-8" x-text="translations[lang].bookNow"></h3>
+            
+            <form @submit.prevent="sendWhatsApp()" class="space-y-6">
+                <div>
+                    <label class="block text-xs font-semibold tracking-wider text-luxCharcoal/70 uppercase mb-2" x-text="translations[lang].selectService"></label>
+                    <select x-model="bookingService" required class="w-full bg-luxCream border border-luxTaupe/20 px-4 py-3 text-sm focus:outline-none focus:border-luxTaupe transition-colors">
+                        <option value="" x-text="translations[lang].selectService"></option>
+                        <option value="VIP Manicure & Paraffin">VIP Manicure & Paraffin</option>
+                        <option value="Luxury Moroccan Bath & Massage">Luxury Moroccan Bath & Massage</option>
+                        <option value="Organic Hair Treatment & Blowdry">Organic Hair Treatment & Blowdry</option>
+                        <option value="Deep Facial Cleansing">Deep Facial Cleansing</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-luxCharcoal/70 uppercase mb-2" x-text="translations[lang].dateText"></label>
+                        <input type="date" x-model="bookingDate" required class="w-full bg-luxCream border border-luxTaupe/20 px-4 py-3 text-sm focus:outline-none focus:border-luxTaupe transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold tracking-wider text-luxCharcoal/70 uppercase mb-2" x-text="translations[lang].timeText"></label>
+                        <input type="time" x-model="bookingTime" required class="w-full bg-luxCream border border-luxTaupe/20 px-4 py-3 text-sm focus:outline-none focus:border-luxTaupe transition-colors">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-luxGold text-luxCharcoal font-sans text-xs font-bold tracking-widest py-4 px-6 shadow-md transition-transform active:scale-95 uppercase flex items-center justify-center space-x-2" :class="lang === 'AR' ? 'space-x-reverse' : ''">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.165.001 6.14 1.233 8.377 3.469 2.237 2.235 3.469 5.211 3.469 8.378 0 6.537-5.337 11.884-11.871 11.884-.21 0-.422-.004-.633-.014a11.84 11.84 0 0 1-5.908-1.581L0 24zm6.27-4.723c.987.586 2.062.896 3.16.897h.005c5.444 0 9.868-4.445 9.871-9.92.001-2.652-1.03-5.145-2.905-7.022C14.529 1.358 12.04 .325 9.387.325c-5.445 0-9.87 4.444-9.874 9.92-.001 2.112.539 4.18 1.561 5.987l-.4 1.454 1.488-.39 1.465.871zm10.126-7.302c-.271-.136-1.605-.792-1.854-.882-.25-.089-.431-.136-.612.136-.182.271-.702.882-.861 1.062-.158.182-.317.204-.589.069-.272-.136-1.147-.423-2.186-1.35-1-.893-1.676-1.996-1.873-2.335-.197-.34-.021-.523.149-.692.154-.152.34-.397.51-.595.17-.198.227-.34.34-.566.113-.227.056-.425-.028-.595-.085-.17-.702-1.693-.962-2.322-.253-.608-.51-.526-.702-.536-.182-.01-.39-.011-.599-.011-.21 0-.551.079-.839.397-.289.317-1.104 1.082-1.104 2.637 0 1.555 1.132 3.058 1.288 3.272.159.213 2.23 3.404 5.4 4.767.753.325 1.342.518 1.801.663.757.241 1.446.207 1.99.125.607-.09 1.605-.657 1.831-1.293.227-.635.227-1.18.159-1.293-.069-.113-.249-.182-.52-.318z"/></svg>
+                        <span x-text="translations[lang].confirmBtn"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Column: The Sanctuary Location -->
+        <div id="location" class="space-y-8">
+            <div>
+                <span class="text-xs font-semibold tracking-widest text-luxTaupe block mb-2 uppercase">THE SANCTUARY</span>
+                <h3 class="font-serif text-3xl text-luxCharcoal font-light mb-2" x-text="translations[lang].sanctuaryTitle"></h3>
+                <p class="font-sans text-sm text-luxTaupe font-light" x-text="translations[lang].mapSubtitle"></p>
+            </div>
+
+            <!-- Fully Hyperlinked Responsive Interactive Map Container -->
+            <a href="https://maps.app.goo.gl/YHjeCCXeEsKhWwqE9?g_st=ic" target="_blank" class="block relative w-full h-80 rounded-sm overflow-hidden border border-luxTaupe/20 group shadow-sm">
+                <div class="absolute inset-0 bg-luxCharcoal/5 group-hover:bg-transparent transition-colors duration-300 z-10 flex items-center justify-center">
+                    <span class="bg-luxCream/90 font-sans text-xs font-semibold tracking-widest px-4 py-2 border border-luxTaupe text-luxCharcoal pointer-events-none opacity-90 group-hover:opacity-100 transition-opacity uppercase">Open in Google Maps</span>
+                </div>
+                <!-- Luxury Placeholder Map Visualization Style -->
+                <div class="absolute inset-0 bg-[#E5E0D8] flex flex-col justify-center items-center text-center p-6">
+                    <svg class="w-10 h-10 text-luxTaupe mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <p class="font-serif text-lg text-luxCharcoal">Beauty Of Nature Spa Location</p>
+                    <p class="font-sans text-xs text-luxTaupe mt-1">Click to reveal global GPS coordinates</p>
+                </div>
+            </a>
+
+            <!-- Editorial Accent Under Map -->
+            <div class="overflow-hidden rounded-sm h-64 zoom-effect">
+                <img src="IMG_9140.jpeg" alt="Sanctuary Interior Atmosphere" class="w-full h-full object-cover transition-transform duration-1000">
+            </div>
+        </div>
+    </section>
+
+    <!-- [FOOTER - THE LUXE FINISH] -->
+    <footer id="about" class="bg-luxCharcoal text-luxCream pt-20 pb-12 border-t border-luxTaupe/20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-luxCream/10">
+            
+            <div>
+                <h4 class="font-serif text-xl tracking-superwide mb-4 text-luxGold" x-text="translations[lang].logo"></h4>
+                <p class="font-sans text-xs text-luxCream/60 leading-relaxed font-light">
+                    An elite women's escape engineered exclusively to restore biological rhythm, elevate styling aesthetics, and unveil genuine inner tranquility.
+                </p>
+            </div>
+
+            <div>
+                <h5 class="font-sans text-xs font-semibold tracking-widest text-luxGold uppercase mb-4" x-text="translations[lang].hoursTitle"></h5>
+                <p class="font-sans text-xs text-luxCream/70 font-light" x-text="translations[lang].hoursVal"></p>
+                <p class="font-sans text-xs text-luxCream/70 font-light mt-1">Al-Hamra District, KSA</p>
+            </div>
+
+            <div>
+                <h5 class="font-sans text-xs font-semibold tracking-widest text-luxGold uppercase mb-4" x-text="translations[lang].contact"></h5>
+                <p class="font-sans text-xs text-luxCream/70 font-light">Concierge Tel: +966 50 990 6309</p>
+                <div class="flex space-x-4 mt-4" :class="lang === 'AR' ? 'space-x-reverse' : ''">
+                    <a href="#" class="text-luxCream/50 hover:text-luxGold transition-colors text-xs font-sans tracking-wider">INSTAGRAM</a>
+                    <a href="#" class="text-luxCream/50 hover:text-luxGold transition-colors text-xs font-sans tracking-wider">TIKTOK</a>
+                    <a href="#" class="text-luxCream/50 hover:text-luxGold transition-colors text-xs font-sans tracking-wider">SNAPCHAT</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-luxCream/40 font-light tracking-wide">
+            <p>&copy; 2026 Beauty Of Nature Spa. All Rights Reserved.</p>
+            <p class="mt-2 sm:mt-0 uppercase tracking-widest text-[10px] text-luxGold/60">Designed for Ultimate Distinction</p>
+        </div>
+    </footer>
+
+</body>
+</html>
