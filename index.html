@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Of Nature Spa | Luxury Women's Salon & Spa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme {
+                extend: {
+                    colors: {
+                        spaBg: '#FDFBF7',
+                        spaTaupe: '#6E5A4E',
+                        spaGold: '#D4AF37',
+                        spaCharcoal: '#1A1A1A',
+                    },
+                    fontFamily {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1A1A1A;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-spaBg text-spaCharcoal antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 bg-spaBg/80 backdrop-blur-md border-b border-spaTaupe/10 px-6 py-4 md:px-12 flex justify-between items-center">
+        <a href="#" class="font-serif text-xl md:text-2xl tracking-widest text-spaCharcoal font-semibold">Beauty Of Nature Spa</a>
+        
+        <div class="hidden md:flex space-x-8 text-xs tracking-widest font-medium uppercase text-spaTaupe">
+            <a href="#services" class="hover:text-spaGold transition">Services</a>
+            <a href="#gallery" class="hover:text-spaGold transition">Gallery</a>
+            <a href="#about" class="hover:text-spaGold transition">About</a>
+            <a href="#booking" class="hover:text-spaGold transition">Location</a>
+            <a href="#booking" class="hover:text-spaGold transition">Contact</a>
+        </div>
+
+        <a href="#booking" class="bg-spaGold text-white font-sans text-xs uppercase tracking-wider px-5 py-2.5 rounded-none shadow-sm hover:bg-opacity-90 transition">
+            Book Appointment
+        </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative h-[85vh] flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="IMG_9120.jpeg" alt="Spa Luxury Interior" class="w-full h-full object-cover brightness-[0.75]">
+        </div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto text-white px-4">
+            <h1 class="font-serif text-4xl md:text-6xl italic lg:text-7xl mb-4 tracking-wide">Beauty Unveiled, Nature Embraced</h1>
+            <p class="font-sans text-sm md:text-lg font-light tracking-wide max-w-2xl mx-auto text-stone-200 mb-8">
+                A luxurious sanctuary for hair, body, and nail care tailored just for you.
+            </p>
+            <a href="#services" class="inline-block border border-spaGold bg-spaGold text-white uppercase text-xs tracking-widest px-8 py-3.5 transition hover:bg-transparent hover:text-white font-medium">
+                Book Now
+            </a>
+        </div>
+
+        <!-- Floating Glassmorphism Cards -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-5xl px-4 grid grid-cols-3 gap-3 md:gap-6 z-10">
+            <a href="#services" onclick="switchTab('nails')" class="glass-card p-4 text-center cursor-pointer hover:translate-y-[-4px] transition duration-300">
+                <span class="block font-serif text-sm md:text-lg italic text-spaCharcoal">Nail Artistry</span>
+            </a>
+            <a href="#services" onclick="switchTab('massage')" class="glass-card p-4 text-center cursor-pointer hover:translate-y-[-4px] transition duration-300">
+                <span class="block font-serif text-sm md:text-lg italic text-spaCharcoal">Body Rituals</span>
+            </a>
+            <a href="#services" onclick="switchTab('hair')" class="glass-card p-4 text-center cursor-pointer hover:translate-y-[-4px] transition duration-300">
+                <span class="block font-serif text-sm md:text-lg italic text-spaCharcoal">Premium Hair</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- EXCLUSIVE SERVICE MENU -->
+    <section id="services" class="py-20 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-xs uppercase tracking-widest text-spaTaupe/60 block mb-2">Our Curated Menu</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-spaTaupe font-light">The Core Experience</h2>
+            <div class="w-12 h-[1px] bg-spaGold mx-auto mt-4"></div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 md:gap-4 mb-12 border-b border-spaTaupe/10 pb-4">
+            <button onclick="switchTab('nails')" id="tab-nails" class="tab-btn px-4 py-2 text-xs uppercase tracking-wider font-medium border-b-2 border-spaGold text-spaCharcoal">Nails & Paraffin</button>
+            <button onclick="switchTab('massage')" id="tab-massage" class="tab-btn px-4 py-2 text-xs uppercase tracking-wider font-medium border-b-2 border-transparent text-spaTaupe/60 hover:text-spaCharcoal">Massage & Baths</button>
+            <button onclick="switchTab('hair')" id="tab-hair" class="tab-btn px-4 py-2 text-xs uppercase tracking-wider font-medium border-b-2 border-transparent text-spaTaupe/60 hover:text-spaCharcoal">Hair & Styling</button>
+            <button onclick="switchTab('skincare')" id="tab-skincare" class="tab-btn px-4 py-2 text-xs uppercase tracking-wider font-medium border-b-2 border-transparent text-spaTaupe/60 hover:text-spaCharcoal">Skincare & Waxing</button>
+        </div>
+
+        <!-- TAB CONTENT 1: NAILS -->
+        <div id="content-nails" class="tab-content grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h3 class="font-serif text-2xl italic text-spaTaupe mb-6">Nails & Paraffin</h3>
+                <div class="divide-y divide-spaTaupe/10">
+                    <div class="py-3 flex justify-between"><span class="font-medium">Regular Manicure & Pedicure</span><span class="text-spaGold">Premium</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">VIP Mani-Pedi Treatment</span><span class="text-spaGold">Luxury</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Salts & Crystal Pedicure</span><span class="text-spaGold">Relaxing</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Paraffin Therapeutic Treatment</span><span class="text-spaGold">Hydrating</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Acrylic & Gel Extensions</span><span class="text-spaGold">Artisan</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Ombré & Silicon Nail Styles</span><span class="text-spaGold">Trend</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <img src="IMG_9130.jpeg" alt="Nail Art" class="w-full h-48 object-cover">
+                <img src="IMG_9125.jpeg" alt="Luxury Pedicure" class="w-full h-48 object-cover">
+                <img src="IMG_9127.jpeg" alt="Paraffin Care" class="w-full h-48 object-cover">
+                <img src="IMG_9124.jpeg" alt="Nail Extension" class="w-full h-48 object-cover">
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 2: MASSAGE -->
+        <div id="content-massage" class="tab-content hidden grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h3 class="font-serif text-2xl italic text-spaTaupe mb-6">Massage & Holistic Baths</h3>
+                <div class="divide-y divide-spaTaupe/10">
+                    <div class="py-3 flex justify-between"><span class="font-medium">Kids Gentle Bath & Massage</span><span class="text-spaGold">Soft</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Luxury Herbal VC Bath</span><span class="text-spaGold">Glow</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Special Signature Spa Bath</span><span class="text-spaGold">Ultimate</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Detoxifying Hydro Bath</span><span class="text-spaGold">Purify</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Saudi, Moroccan & Indian Ritual Baths</span><span class="text-spaGold">Heritage</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Traditional Loofah Body Scrub</span><span class="text-spaGold">Refresh</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <img src="IMG_9121.jpeg" alt="Spa Bath" class="w-full h-64 object-cover">
+                <img src="IMG_9119.jpeg" alt="Massage Room" class="w-full h-64 object-cover">
+                <img src="IMG_9126.jpeg" alt="Herbal Treatment" class="w-full h-64 object-cover">
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 3: HAIR -->
+        <div id="content-hair" class="tab-content hidden grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h3 class="font-serif text-2xl italic text-spaTaupe mb-6">Hair Treatments & Styling</h3>
+                <div class="divide-y divide-spaTaupe/10">
+                    <div class="py-3 flex justify-between"><span class="font-medium">Nourishing Hot Oil Hair Masks</span><span class="text-spaGold">Classic</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Protein & Advanced Detox Treatment</span><span class="text-spaGold">Repair</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Natural Fruit, Henna & Sidr Masks</span><span class="text-spaGold">Organic</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Professional Custom Haircut</span><span class="text-spaGold">Stylist</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Premium Blow-dry & Ceramic Straightening</span><span class="text-spaGold">Sleek</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Elegant Wavy & Event Styling</span><span class="text-spaGold">Glamour</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <img src="IMG_9135.jpeg" alt="Hair Care" class="w-full h-48 object-cover">
+                <img src="IMG_9134.jpeg" alt="Hair Treatment" class="w-full h-48 object-cover">
+                <img src="IMG_9136.jpeg" alt="Hair Styling" class="w-full h-48 object-cover">
+                <img src="IMG_9137.jpeg" alt="Blow Dry" class="w-full h-48 object-cover">
+            </div>
+        </div>
+
+        <!-- TAB CONTENT 4: SKINCARE -->
+        <div id="content-skincare" class="tab-content hidden grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h3 class="font-serif text-2xl italic text-spaTaupe mb-6">Skincare & Hair Removal</h3>
+                <div class="divide-y divide-spaTaupe/10">
+                    <div class="py-3 flex justify-between"><span class="font-medium">Eyebrow Bleaching & Custom Tinting</span><span class="text-spaGold">Precision</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Advanced Blackhead Extraction</span><span class="text-spaGold">Clear Skin</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Deep & Surface Facial Cleansing</span><span class="text-spaGold">Radiance</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Traditional Full Face Halawa (Waxing)</span><span class="text-spaGold">Smooth</span></div>
+                    <div class="py-3 flex justify-between"><span class="font-medium">Full Body Luxury Hair Removal</span><span class="text-spaGold">Gentle</span></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <img src="IMG_9126.jpeg" alt="Facial Cleansing" class="w-full h-64 object-cover">
+                <img src="IMG_9141.jpeg" alt="Skincare Glow" class="w-full h-64 object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM & ESTHETIC GALLERY SECTION -->
+    <section id="gallery" class="bg-stone-50 py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-widest text-spaTaupe/60 block mb-2">Editorial Lookbook</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-spaTaupe font-light">Aesthetic Sanctuary</h2>
+                <div class="w-12 h-[1px] bg-spaGold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="overflow-hidden group relative">
+                    <img src="IMG_9127.jpeg" alt="Aesthetic Work 1" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="overflow-hidden group relative">
+                    <img src="IMG_9138.jpeg" alt="Aesthetic Work 2" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="overflow-hidden group relative">
+                    <img src="IMG_9131.jpeg" alt="Aesthetic Work 3" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <div class="overflow-hidden group relative">
+                    <img src="IMG_9139.jpeg" alt="Aesthetic Work 4" class="w-full h-80 object-cover transition duration-700 group-hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP SMART BOOKING & LOCATION SECTION -->
+    <section id="booking" class="py-20 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-start">
+            
+            <!-- Left Side: Booking Preview Card -->
+            <div class="bg-white p-8 border border-spaTaupe/10 shadow-sm space-y-6">
+                <div>
+                    <h3 class="font-serif text-2xl text-spaTaupe mb-2">Smart Booking</h3>
+                    <p class="text-xs text-spaTaupe/60">Select your preferences below to instantly structure your message.</p>
+                </div>
+
+                <!-- Mock Calendar/Details Widget -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-spaCharcoal font-medium mb-2">Select Service</label>
+                        <select id="booking-service" class="w-full border border-spaTaupe/20 bg-spaBg p-3 text-sm focus:outline-none focus:border-spaGold">
+                            <option value="Nails & Paraffin Package">Nails & Paraffin Package</option>
+                            <option value="Luxury Massage & Bath">Luxury Massage & Bath</option>
+                            <option value="Hair Treatment & Styling">Hair Treatment & Styling</option>
+                            <option value="Skincare & Cleansing">Skincare & Cleansing</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-spaCharcoal font-medium mb-2">Preferred Date & Time</label>
+                        <input type="text" id="booking-date" placeholder="e.g., Saturday Afternoon" class="w-full border border-spaTaupe/20 bg-spaBg p-3 text-sm focus:outline-none focus:border-spaGold">
+                    </div>
+
+                    <button onclick="sendWhatsAppBooking()" class="w-full bg-spaGold text-white font-sans text-xs uppercase tracking-widest py-4 transition hover:bg-opacity-95 font-medium flex justify-center items-center gap-2">
+                        Confirm Appointment via WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: The Sanctuary Location -->
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-serif text-2xl text-spaTaupe mb-2">The Sanctuary Location</h3>
+                    <p class="text-xs text-spaTaupe/60 mb-4">Visit us to immerse yourself in the full physical experience.</p>
+                </div>
+                
+                <a href="https://maps.app.goo.gl/YHjeCCXeEsKhWwqE9?g_st=ic" target="_blank" class="block group relative overflow-hidden border border-spaTaupe/10">
+                    <img src="IMG_9140.jpeg" alt="Spa Location Guide Map" class="w-full h-64 object-cover brightness-95 group-hover:scale-102 transition duration-500">
+                    <div class="absolute inset-0 bg-spaCharcoal/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                        <span class="bg-white text-spaCharcoal px-4 py-2 text-xs uppercase tracking-wider font-medium">Open in Google Maps</span>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="about" class="bg-spaCharcoal text-stone-300 py-16 px-6 md:px-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 text-center md:text-left items-start">
+            <div class="space-y-4">
+                <h4 class="font-serif text-xl text-white tracking-widest">Beauty Of Nature Spa</h4>
+                <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+                    A premium international standard luxury salon dedicated to exquisite organic care, advanced styling, and deeply therapeutic body rituals.
+                </p>
+            </div>
+            
+            <div class="space-y-3 text-xs tracking-wider">
+                <h4 class="font-sans text-white uppercase font-semibold mb-2">Opening Hours</h4>
+                <p>Saturday – Thursday: 10:00 AM – 9:00 PM</p>
+                <p>Friday: 2:00 PM – 10:00 PM</p>
+            </div>
+
+            <div class="space-y-4 text-center md:text-right">
+                <h4 class="font-sans text-white uppercase text-xs tracking-wider font-semibold">Follow Our Aesthetic</h4>
+                <div class="flex justify-center md:justify-end space-x-6 text-sm">
+                    <a href="#" class="hover:text-spaGold transition">Instagram</a>
+                    <a href="#" class="hover:text-spaGold transition">TikTok</a>
+                    <a href="#" class="hover:text-spaGold transition">Snapchat</a>
+                </div>
+                <p class="text-[10px] text-stone-500 pt-6">&copy; 2026 Beauty Of Nature Spa. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR TABS & WHATSAPP DYNAMIC LINKING -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Reset all buttons styling
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-spaGold', 'text-spaCharcoal');
+                btn.classList.add('border-transparent', 'text-spaTaupe/60');
+            });
+
+            // Show selected content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            // Highlight selected button
+            document.getElementById('tab-' + tabId).classList.add('border-spaGold', 'text-spaCharcoal');
+            document.getElementById('tab-' + tabId).classList.remove('border-transparent', 'text-spaTaupe/60');
+        }
+
+        function sendWhatsAppBooking() {
+            const service = document.getElementById('booking-service').value;
+            const date = document.getElementById('booking-date').value || "As soon as possible";
+            
+            const baseText = `Hello Beauty Of Nature Spa, I would like to book an appointment.\n\nService: ${service}\nPreferred Time: ${date}`;
+            const encodedText = encodeURIComponent(baseText);
+            
+            // Premium Dedicated Booking Link
+            const whatsappUrl = `https://wa.me/966509906309?text=${encodedText}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
